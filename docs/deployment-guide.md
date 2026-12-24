@@ -129,3 +129,14 @@ Open your Vercel URL on a **mobile phone or incognito browser window**:
 3. Sign in with the evaluator account.
 4. Run a Cloud DNA recommendation, save a Cost Simulator scenario, and download an HTML/Markdown report.
 5. Refresh the page and confirm the saved records persist from Supabase PostgreSQL!
+
+---
+
+## 7-Day Post-Submission Availability Checklist (Compliant, Free-Tier Only)
+
+- [ ] **No pushes or redeploys** after **27 December 2026, 10:00 AM IST**.
+- [ ] Visit the deployed frontend & log in once every **2–3 days** during grading week (normal human check-ins keep Supabase within its 7-day active database window without using abusive artificial keep-alive traffic).
+- [ ] Verify Supabase Dashboard shows the project as **Active (Healthy)** (not paused).
+- [ ] Expect Render Free Web Service cold starts (~50–60s) on the first request after 15 minutes of idle time — noted transparently for evaluators.
+- [ ] Keep Vercel Hobby within non-commercial/personal usage and 100 GB monthly bandwidth.
+

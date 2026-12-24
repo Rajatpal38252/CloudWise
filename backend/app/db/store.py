@@ -403,9 +403,11 @@ class SupabaseRestStore:
     def _headers(self, prefer: Optional[str] = None) -> Dict[str, str]:
         h = {
             "apikey": self.service_key,
-            "Authorization": f"Bearer {self.service_key}",
             "Content-Type": "application/json",
         }
+        # Legacy JWT service_role keys require Authorization: Bearer; newer sb_secret_ keys use apikey only.
+        if self.service_key.count(".") == 2:
+            h["Authorization"] = f"Bearer {self.service_key}"
         if prefer:
             h["Prefer"] = prefer
         return h
@@ -509,15 +511,17 @@ class SupabaseRestStore:
     def upload_report_file(self, user_id: str, filename: str, content: bytes, content_type: str) -> Optional[str]:
         storage_path = f"{user_id}/{filename}"
         try:
+            upload_headers = {
+                "apikey": self.service_key,
+                "Content-Type": content_type,
+                "x-upsert": "true",
+            }
+            if self.service_key.count(".") == 2:
+                upload_headers["Authorization"] = f"Bearer {self.service_key}"
             with httpx.Client(timeout=12.0) as client:
                 r = client.post(
                     f"{self.base_url}/storage/v1/object/{self.bucket}/{storage_path}",
-                    headers={
-                        "apikey": self.service_key,
-                        "Authorization": f"Bearer {self.service_key}",
-                        "Content-Type": content_type,
-                        "x-upsert": "true",
-                    },
+                    headers=upload_headers,
                     content=content,
                 )
             if r.status_code in (200, 201):

@@ -1,6 +1,19 @@
 # CloudWise — Demo Video Script (2m 45s)
 
-> **Recording Tips:** Use 1080p screen capture (e.g., OBS Studio), dark mode enabled, browser zoom at 100%, and warm up the Render backend once before recording so there is no cold-start wait during the video.
+> **Recording Tips:** Use 1080p screen capture (e.g., OBS Studio), dark mode enabled, browser zoom at 100%, close unrelated browser tabs, never show `.env` files, API keys, or evaluator passwords on screen, and warm up the Render backend once before recording so there is no cold-start wait during the video.
+
+### Safe Sample Inputs for Live Recording
+- **Project Name:** `Campus Event Portal`
+- **Application Type:** Web Application
+- **Expected Users:** `5,000` | **Monthly Budget:** `$150` | **Storage:** `80 GB`
+- **Traffic:** Bursty Spikes | **Expertise:** Intermediate | **Scalability/Control/Security:** Medium
+- **Cost Simulator Test:** Adjust vCPU from `2` → `4`, toggle `Monthly`/`Annual`, pin Scenario A (`PaaS`), switch to `IaaS`, pin Scenario B.
+
+### Pre-Recording Checklist
+- [ ] Live Vercel frontend & Render `/health` already warmed up (no 60s spinner)
+- [ ] Logged into evaluator account *before* pressing record (do not type password on camera)
+- [ ] Microphone level tested; personal narration ready (2m 30s – 2m 50s target)
+- [ ] No private emails, Supabase dashboard keys, or `submission-package.private.md` visible
 
 ---
 
