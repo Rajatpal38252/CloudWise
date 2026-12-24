@@ -1,0 +1,13 @@
+-- ============================================================================
+-- CloudWise — Optional Reference Notes
+-- Do NOT put real user passwords or secrets in SQL seed files.
+-- To create the dedicated evaluator account in Supabase:
+--   1. Open Supabase Dashboard -> Authentication -> Users -> Add User.
+--   2. Use a dedicated non-personal email (e.g., evaluator@cloudwise.demo)
+--      and a strong generated password shared privately with evaluators.
+--   3. Optionally run the SQL below replacing the email to mark the role:
+-- ============================================================================
+
+-- update public.profiles
+-- set role = 'evaluator', full_name = 'Hackathon Evaluator'
+-- where email = 'evaluator@cloudwise.demo';

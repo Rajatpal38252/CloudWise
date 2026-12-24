@@ -1,0 +1,35 @@
+flowchart LR
+    subgraph Dev["GitHub CI/CD Workflow"]
+        GH["Public GitHub Repository\n(Source + Commit SHA)"]
+    end
+
+    subgraph Client["User Access"]
+        Browser["User Browser\n(Desktop / Mobile)"]
+    end
+
+    subgraph FrontendHost["Vercel Hobby (Free Tier)"]
+        FE["React + TypeScript + Vite\nTailwind · Recharts · React Flow\nSPA Static Delivery"]
+    end
+
+    subgraph BackendHost["Render Web Service (Free Tier)"]
+        API["Python FastAPI REST API\n/health · /api/recommend\n/api/calculate-cost · /api/service-models\n/api/history · /api/reports"]
+    end
+
+    subgraph Supabase["Supabase Platform (Free Tier)"]
+        Auth["Supabase Auth\n(JWT Tokens)"]
+        DB["PostgreSQL Database\nprofiles · recommendations\ncost_estimates · reports\n(Row Level Security)"]
+        Store["Supabase Storage\ncloudwise-reports Bucket\n(Private per-user prefix)"]
+    end
+
+    GH -->|"Auto-Deploy Frontend"| FE
+    GH -->|"Auto-Deploy Backend\n+ RENDER_GIT_COMMIT"| API
+
+    Browser -->|"HTTPS"| FE
+    Browser -->|"REST JSON + Bearer JWT\n(CORS Protected)"| API
+    FE -.->|"API Calls"| API
+
+    API -->|"Verify JWT / Sign-In"| Auth
+    API -->|"PostgREST (user_id isolated)"| DB
+    API -->|"Upload HTML / MD / JSON Reports"| Store
+
+    %% Note: In local dev mode, FastAPI seamlessly uses SQLite + PBKDF2/HS256 JWT.
