@@ -72,7 +72,19 @@
 - `backend/app/config.py`: Loads environment variables via `.env` and implements `detect_commit_sha()` to read the real Git commit from Render/GitHub/local git.
 - `backend/app/engine/recommender.py`: Adds explicit point weights for each of the 9 user inputs, calculates normalized match percentages, builds the 6-axis Cloud DNA profile, and returns full explanations.
 - `backend/app/engine/cost_calculator.py`: Computes compute, storage, database, bandwidth, and traffic costs plus AWS/Azure/GCP multipliers, 12-month growth projections, and optimization tips.
-- `backend/app/db/store.py`: Provides a unified interface supporting both **Supabase PostgreSQL/Storage** (cloud production) and **SQLite** (local offline dev/testing) while always isolating rows by `user_id`.
+- `backend/app/db/store.py`: Provides a unified interface supporting both **Supabase PostgreSQL/Storage** (cloud production) and **SQLite** (local offline dev/testing) while always isolating rows by `user_id`. Automatically detects both legacy Supabase JWT `service_role` keys (`Authorization: Bearer`) and newer `sb_secret_...` keys (`apikey` header only), and refuses to silently fall back to SQLite in production.
+- `backend/app/routes/reports.py`: Generates downloadable HTML (with strict CSP `default-src 'none'; style-src 'unsafe-inline'` and HTML-escaped dynamic content), Markdown, and JSON reports owned exclusively by the authenticated user.
 - `frontend/src/App.tsx`: Defines the 8 routes and wraps the app in `MotionConfig`, `ThemeProvider`, `AuthProvider`, and `ToastProvider`.
 - `frontend/src/components/AppShell.tsx`: Provides the collapsible sidebar, Ctrl+K Command Palette, theme switcher, Smart Advisor slide-over, and live `/health` status dot.
-- `database/migrations/001_initial_schema.sql`: Complete PostgreSQL schema, foreign keys, `updated_at` triggers, RLS policies, and private Storage bucket rules.
+- `database/migrations/001_initial_schema.sql`: Complete PostgreSQL schema, foreign keys, `updated_at` triggers, RLS policies (`profiles`: 2 policies, `recommendations`/`cost_estimates`/`reports`: 3 policies each), and private `cloudwise-reports` Storage bucket rules (`public = false`).
+
+---
+
+## Part C: Official Compliance & Known Limitations Checklist
+
+- **Free-Tier Only:** Vercel Hobby + Render Free Web Service + Supabase Free (`ap-south-1` Mumbai), verified zero payment card required.
+- **Cold Starts & Inactivity:** Render free web services sleep after 15 minutes of idle time (~50–60s cold start). Supabase pauses after 7 consecutive days with no DB activity.
+- **Illustrative Pricing:** All AWS/Azure/GCP prices are sample educational estimates, not live API quotes.
+- **Zero Paid AI APIs:** Cloud Match and Smart Advisor are 100% deterministic rule-based code.
+- **Official Problem Handout:** Review the detailed course handout before checking any individual-work or 48-hour authorship declarations.
+- **AI Assistance Disclosure:** ChatGPT was used for planning/prompt preparation; Antigravity was used for AI-assisted implementation, debugging, testing, UI development, security auditing, and documentation.

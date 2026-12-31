@@ -23,7 +23,15 @@ CloudWise is a full-stack cloud advisory platform built to demonstrate core clou
 
 ![CloudWise Deployed Architecture](docs/architecture.png)
 
-Editable Mermaid source: [`docs/architecture.mmd`](docs/architecture.mmd)
+- PDF Export: [`docs/architecture.pdf`](docs/architecture.pdf)
+- Editable Mermaid source: [`docs/architecture.mmd`](docs/architecture.mmd)
+
+## Live Deployment
+
+- **Frontend (Vercel Hobby):** https://cloud-wise-mauve.vercel.app/
+- **Public GitHub Repository:** https://github.com/Rajatpal38252/CloudWise
+- **Backend REST API (Render Free):** Pending deployment / live URL verification
+- **Health Endpoint (`GET /health`):** Pending Render deployment
 
 ---
 

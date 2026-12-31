@@ -6,6 +6,7 @@ frontend/.env
 frontend/.env.local
 backend/.env
 *.private.md
+*.private.txt
 docs/submission-package.private.md
 *.key
 *.pem
