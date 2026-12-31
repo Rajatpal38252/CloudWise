@@ -13,10 +13,11 @@
 | Item | Value |
 | --- | --- |
 | Public GitHub Repository | https://github.com/Rajatpal38252/CloudWise |
-| Deployed Frontend URL (Vercel) | https://cloud-wise-mauve.vercel.app/ *(redeploy pending Render URL)* |
-| Backend `/health` URL (Render) | Pending deployment |
+| Deployed Frontend URL (Vercel Hobby) | https://cloud-wise-mauve.vercel.app/ |
+| Backend REST API (Vercel Hobby Python) | https://cloudwise-api-one.vercel.app |
+| Backend `/health` URL | https://cloudwise-api-one.vercel.app/health |
 | Architecture Diagram | [`docs/architecture.png`](architecture.png) · [`docs/architecture.pdf`](architecture.pdf) · [`docs/architecture.mmd`](architecture.mmd) |
-| Demo Video (2m 45s) | Pending recording and upload |
+| Demo Video (2m 45s) | Pending manual recording and upload |
 
 ## Cloud Architecture (Free-Tier Stack, No Credit Card)
 

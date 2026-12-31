@@ -29,9 +29,9 @@ CloudWise is a full-stack cloud advisory platform built to demonstrate core clou
 ## Live Deployment
 
 - **Frontend (Vercel Hobby):** https://cloud-wise-mauve.vercel.app/
+- **Backend REST API (Vercel Hobby Python / FastAPI):** https://cloudwise-api-one.vercel.app
+- **Public Health Endpoint (`GET /health`):** https://cloudwise-api-one.vercel.app/health
 - **Public GitHub Repository:** https://github.com/Rajatpal38252/CloudWise
-- **Backend REST API (Render Free):** Pending deployment / live URL verification
-- **Health Endpoint (`GET /health`):** Pending Render deployment
 
 ---
 
