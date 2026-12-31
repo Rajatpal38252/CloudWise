@@ -63,6 +63,7 @@ class Settings:
             "production"
             if os.getenv("RENDER", "").strip().lower() == "true"
             or os.getenv("ENVIRONMENT", "").strip().lower() == "production"
+            or os.getenv("VERCEL", "").strip() == "1"
             else "development"
         )
     )
